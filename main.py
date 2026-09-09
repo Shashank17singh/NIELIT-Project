@@ -1,12 +1,13 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 import streamlit as st
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 @st.cache_resource
@@ -31,8 +32,10 @@ def load_and_train():
     X = df[["bhk", "area", "region_clean", "type", "status", "age"]]
     y = df["price_inr"]
     categorical_features = ["region_clean", "type", "status", "age"]
+    numeric_features = ["bhk", "area"]
     preprocessor = ColumnTransformer(
         transformers=[
+            ("num", StandardScaler(), numeric_features),
             ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_features)
         ],
         remainder="passthrough",
@@ -130,3 +133,10 @@ with tab2:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         st.pyplot(fig)
+        
+    st.divider()
+    st.write("#### Feature Correlation Heatmap")
+    numeric_df = df[["bhk", "area", "price_inr"]].dropna()
+    fig2, ax2 = plt.subplots(figsize=(8, 6))
+    sns.heatmap(numeric_df.corr(), annot=True, cmap="coolwarm", fmt=".2f", ax=ax2)
+    st.pyplot(fig2)
