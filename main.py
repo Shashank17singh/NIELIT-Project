@@ -1,7 +1,10 @@
+import streamlit as st
+
+st.set_page_config(page_title="House Price Predictor", layout="wide")
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-import streamlit as st
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
@@ -69,7 +72,6 @@ def format_inr(number):
         s = s[:-2]
     res = s + "," + res
     return "₹" + res
-st.set_page_config(page_title="House Price Predictor", layout="wide")
 st.title("House Price Predictor")
 tab1, tab2 = st.tabs(["Price Predictor", "Data Analytics"])
 with tab1:
