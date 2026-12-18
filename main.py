@@ -1,6 +1,7 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
 from sklearn.linear_model import LinearRegression
+
 
 @st.cache_resource # Caches the model so it doesn't retrain on every click
 def train_model():
