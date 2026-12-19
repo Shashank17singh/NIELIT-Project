@@ -1,0 +1,73 @@
+name: Historical branch CI
+'on':
+  push:
+    branches:
+      - archive/main-before-initial-reset-20261218
+      - history/database-and-model-tests
+      - history/streamlit-estimator
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - &id001
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - &id002
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install Ruff
+        run: python -m pip install ruff==0.17.6
+      - name: Lint Python
+        run: ruff check .
+  tests:
+    name: Estimator tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - *id001
+      - *id002
+      - name: Install dependencies
+        run: |-
+          if [[ -f requirements.txt ]]; then
+            python -m pip install -r requirements.txt pytest
+          else
+            python -m pip install pandas streamlit scikit-learn
+          fi
+      - name: Run tests
+        run: |-
+          if [[ -f tests/test_app.py ]]; then
+            python -m pytest -ra tests
+          else
+            python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+
+          app = AppTest.from_file("main.py").run()
+          assert not app.exception
+          app.button[0].click().run()
+          assert not app.exception
+          assert "Estimated House Price" in app.success[0].value
+          print("PASS historical estimator smoke test")
+          PY
+          fi
+  jscpd:
+    name: jscpd duplicate gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *id001
+      - uses: Shashank17singh/Shashank17singh/.github/actions/jscpd-gate@c2678d726e54f031396bcee0577e49d6ba67ead3
+        with:
+          legacy-exclusions: true
