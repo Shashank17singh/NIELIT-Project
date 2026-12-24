@@ -7,6 +7,12 @@ An end-to-end Machine Learning pipeline that predicts Mumbai house prices using 
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The committed [Mumbai property CSV](Mumbai%20House%20Prices.csv) contains **76,038 data rows** before cleaning. The project provides a Streamlit web interface and a Tkinter desktop interface.
+- **Automated validation:** 7 pytest tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/NIELIT-Project/actions/runs/50376125106), commit `756db7f`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** The row count is for the raw dataset, not fitted or held-out rows. No independent held-out regression error or latency measurement was verified.
+
 ## Overview
 
 House Price Predictor is a machine learning solution that models real estate property values across the Mumbai metropolitan area. The system pairs an ensemble Random Forest regressor with an interactive Streamlit web dashboard and an offline Tkinter desktop interface. It incorporates a persistent SQLite transaction log for past predictions and provides exploratory data visualizations using Matplotlib and Seaborn to illuminate price determinants across localities.
@@ -25,7 +31,7 @@ graph TD
     end
 
     subgraph "Data Pipeline (scikit-learn)"
-    E[Mumbai Property Dataset: 76,000+ Rows]
+    E[Mumbai Property Dataset: 76,038 raw rows]
     E --> F[Train/Test Split]
     F --> G[ColumnTransformer Pipeline]
     G --> H(StandardScaler)
@@ -90,7 +96,7 @@ NIELIT-Project/
 ├── tkinter_app.py              # Desktop Tkinter GUI client
 ├── ml.py                       # Data pipeline, model training, and evaluation
 ├── db.py                       # SQLite database logging operations
-├── Mumbai House Prices.csv     # Historical housing sales dataset (76,000+ records)
+├── Mumbai House Prices.csv     # Historical housing sales dataset (76,038 raw records)
 ├── tests/
 │   ├── conftest.py
 │   └── test_app.py             # Unit tests for prediction and pipeline logic
