@@ -12,6 +12,12 @@ from db import init_db, load_history, save_prediction
 from ml import load_and_train
 
 st.set_page_config(page_title="House Price Predictor", layout="wide")
+st.html("""
+<style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
+</style>
+""")
 
 init_db()
 

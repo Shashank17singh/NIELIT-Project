@@ -1,8 +1,8 @@
 [theme]
-# Dark olive with a leaf green, set in serif like a listing.
+# Dark olive with a leaf green.
 base = "dark"
 primaryColor = "#65a30d"
 backgroundColor = "#141811"
 secondaryBackgroundColor = "#1f251b"
 textColor = "#e7ecdf"
-font = "serif"
+font = "sans-serif"
